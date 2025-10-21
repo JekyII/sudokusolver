@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ===============================================-->
+    <!--    Document Title-->
+    <!-- ===============================================-->
+    <title>Sudoku Solver | Master the Art of Sudoku</title>
+
+    <!-- ===============================================-->
+    <!--    Favicons-->
+    <!-- ===============================================-->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+    <link rel="manifest" href="assets/img/favicons/manifest.json">
+    <meta name="msapplication-TileImage" content="assets/img/favicons/mstile-150x150.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- ===============================================-->
+    <!--    Stylesheets-->
+    <!-- ===============================================-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="vendors/prism/prism.css" rel="stylesheet">
+    <link href="vendors/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="assets/css/theme.min.css" rel="stylesheet" />
+    <link href="assets/css/user.min.css" rel="stylesheet" />
+    <link href="assets/css/sudoku-theme.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- ===============================================-->
+    <!--    Main Content-->
+    <!-- ===============================================-->
+    <main class="main" id="top">
+      <nav class="navbar navbar-expand-lg fixed-top navbar-dark" data-navbar-on-scroll="data-navbar-on-scroll">
+        <div class="container"><a class="navbar-brand" href="index.html"><img src="assets/img/sudoku-logo.svg" alt="SudokuSolver" style="height: 40px;" /></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars text-white fs-3"></i></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="sudoku-game.html">Play Sudoku</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="solve-sudoku.html">Solve Your Sudoku</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="how-to-play.html">How to Play</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="blogs.html">Tips & Strategies</a></li>
+              <li class="nav-item mt-2 mt-lg-0"><a class="nav-link btn btn-light text-black w-md-25 w-50 w-lg-100" aria-current="page" href="solve-sudoku.html">Solve your sudoku</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <div class="bg-dark"><img class="img-fluid position-absolute end-0" src="assets/img/hero/hero-bg.png" alt="" />
+
+        <!-- ============================================-->
+        <!-- <section> begin ============================-->
+        <section>
+          <div class="container">
+            <div class="row align-items-center py-lg-8 py-6">
+              <div class="col-lg-6 text-center text-lg-start">
+                <h1 class="text-white fs-5 fs-xl-6">Master the Art of Sudoku with AI-Powered Solutions</h1>
+                <p class="text-white py-lg-3 py-2">Challenge your mind with our intelligent Sudoku solver and interactive game. From beginner to expert levels, enhance your logical thinking and problem-solving skills.</p>
+                <div class="d-sm-flex align-items-center gap-3"><button class="btn btn-success text-black mb-3 w-75" onclick="window.location.href='sudoku-game.html'">Play Now</button><button class="btn btn-outline-light mb-3 w-75" onclick="window.location.href='about.html'">Learn More</button></div>
+              </div>
+              <div class="col-lg-6 text-center text-lg-end mt-3 mt-lg-0">
+                <div class="sudoku-preview-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background-color: #333; padding: 10px; border-radius: 8px; max-width: 300px; margin: 0 auto;">
+                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background-color: #333;">
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">5</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">3</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">6</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">8</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">9</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">1</div>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background-color: #333;">
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">7</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">9</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">2</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">6</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background-color: #333;">
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">1</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">8</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">6</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">3</div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">4</div>
+                  </div>
+                </div>
+                <p class="text-white mt-3">Interactive Sudoku Grid Preview</p>
+              </div>
+            </div>
+            <div class="swiper">
+              <div class="swiper-container swiper-shadow swiper-theme" data-swiper='{"slidesPerView":2,"breakpoints":{"640":{"slidesPerView":2,"spaceBetween":20},"768":{"slidesPerView":4,"spaceBetween":40},"992":{"slidesPerView":5,"spaceBetween":40},"1024":{"slidesPerView":4,"spaceBetween":50},"1025":{"slidesPerView":6,"spaceBetween":50}},"spaceBetween":10,"grabCursor":true,"pagination":{"el":".swiper-pagination","clickable":true},"loop":true,"freeMode":true,"autoplay":{"delay":2500,"disableOnInteraction":false}}'>
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide text-center">
+                    <div class="text-white fs-4 fw-bold">Easy Puzzles</div>
+                    <div class="text-light fs-6">Perfect for beginners</div>
+                  </div>
+                  <div class="swiper-slide text-center">
+                    <div class="text-white fs-4 fw-bold">Medium Challenge</div>
+                    <div class="text-light fs-6">Build your skills</div>
+                  </div>
+                  <div class="swiper-slide text-center">
+                    <div class="text-white fs-4 fw-bold">Hard Puzzles</div>
+                    <div class="text-light fs-6">Expert level</div>
+                  </div>
+                  <div class="swiper-slide text-center">
+                    <div class="text-white fs-4 fw-bold">AI Solver</div>
+                    <div class="text-light fs-6">Instant solutions</div>
+                  </div>
+                  <div class="swiper-slide text-center">
+                    <div class="text-white fs-4 fw-bold">Learning Tools</div>
+                    <div class="text-light fs-6">Master techniques</div>
+                  </div>
+                  <div class="swiper-slide text-center">
+                    <div class="text-white fs-4 fw-bold">Daily Challenges</div>
+                    <div class="text-light fs-6">New puzzles daily</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- end of .container-->
+        </section><!-- <section> close ============================-->
+        <!-- ============================================-->
+
+      </div>
+
+      <!-- ============================================-->
+      <!-- <section> begin ============================-->
+      <section>
+        <div class="container">
+          <p class="text-center fs-1">Our Features</p>
+          <h2 class="mx-auto text-center fs-lg-6 fs-md-5 w-lg-75">Everything you need to master Sudoku puzzles and improve your logical thinking.</h2>
+          <div class="row gx-xl-7 mt-5">
+            <div class="col-md-4 mb-6 mb-md-0 text-center text-md-start"><img class="w-50 w-md-100" src="assets/img/services/1.png" alt="" />
+              <h4 class="mt-3 my-1">Interactive Sudoku Game</h4>
+              <p class="fs-1 mb-0">Play Sudoku with three difficulty levels - Easy, Medium, and Hard. Perfect for beginners and experts alike.</p><a class="text-dark fs-1 pb-2 fw-bold border-black border-bottom text-decoration-none" href="sudoku-game.html">Play Now<i class="fa-solid fa-arrow-right ms-2"></i></a>
+            </div>
+            <div class="col-md-4 mb-6 mb-md-0 text-center text-md-start"><img class="w-50 w-md-100" src="assets/img/services/2.png" alt="" />
+              <h4 class="mt-3 my-1">AI-Powered Solver</h4>
+              <p class="fs-1 mb-0">Get instant solutions and step-by-step explanations for any Sudoku puzzle using advanced algorithms.</p><a class="text-dark fs-1 pb-2 fw-bold border-black border-bottom text-decoration-none" href="sudoku-game.html">Try Solver<i class="fa-solid fa-arrow-right ms-2"></i></a>
+            </div>
+            <div class="col-md-4 mb-6 mb-md-0 text-center text-md-start"><img class="w-50 w-md-100" src="assets/img/services/3.png" alt="" />
+              <h4 class="mt-3 my-1">Learning Resources</h4>
+              <p class="fs-1 mb-0">Master Sudoku techniques with our comprehensive guides, tips, and strategies for all skill levels.</p><a class="text-dark fs-1 pb-2 fw-bold border-black border-bottom text-decoration-none" href="blogs.html">Learn More<i class="fa-solid fa-arrow-right ms-2"></i></a>
+            </div>
+          </div>
+        </div><!-- end of .container-->
+      </section><!-- <section> close ============================-->
+      <!-- ============================================-->
+
+
+
+      <!-- ============================================-->
+      <!-- <section> begin ============================-->
+      <section>
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-start">
+              <div class="sudoku-preview-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background-color: #333; padding: 10px; border-radius: 8px; max-width: 300px; margin: 0 auto;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background-color: #333;">
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">5</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">3</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">4</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">6</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">7</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">8</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">9</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">1</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">2</div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background-color: #333;">
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">7</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">2</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">9</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">1</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">5</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">4</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">3</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">6</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">8</div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background-color: #333;">
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">1</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">6</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">8</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">3</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">9</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">2</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">4</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">5</div>
+                  <div style="width: 30px; height: 30px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">7</div>
+                </div>
+              </div>
+              <p class="mt-3 text-muted">Each 3×3 box must contain numbers 1-9</p>
+            </div>
+            <div class="col-lg-6">
+              <h1 class="fs-xl-5 fs-lg-4 fs-3">Master Sudoku with Proven Techniques</h1>
+              <ul class="list-unstyled my-xl-5 my-3">
+                <li class="fs-2 my-4 d-flex align-items-center gap-3 text-black"><i class="fa-solid fa-circle-check fs-4 text-dark"></i><span>Learn scanning techniques to spot obvious numbers</span></li>
+                <li class="fs-2 my-4 d-flex align-items-center gap-3 text-black"><i class="fa-solid fa-circle-check fs-4 text-dark"></i><span>Master cross-hatching for hidden singles</span></li>
+                <li class="fs-2 my-4 d-flex align-items-center gap-3 text-black"><i class="fa-solid fa-circle-check fs-4 text-dark"></i><span>Use pencil marks to track possibilities</span></li>
+              </ul><button class="btn btn-dark" onclick="window.location.href='how-to-play.html'">Learn Techniques</button>
+            </div>
+          </div>
+        </div><!-- end of .container-->
+      </section><!-- <section> close ============================-->
+      <!-- ============================================-->
+
+
+
+      <!-- ============================================-->
+      <!-- <section> begin ============================-->
+      <section class="bg-light py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-10 mx-auto">
+              <h2 class="text-center mb-5">Basic Sudoku Strategies</h2>
+              
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">1. Scanning</h5>
+                      <p class="card-text">Look for obvious numbers by scanning rows, columns, and boxes for missing digits.</p>
+                      <ul class="list-unstyled">
+                        <li>• Check each row for missing numbers</li>
+                        <li>• Check each column for missing numbers</li>
+                        <li>• Check each 3×3 box for missing numbers</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">2. Cross-hatching</h5>
+                      <p class="card-text">Look for numbers that can only go in one cell within a row, column, or box.</p>
+                      <ul class="list-unstyled">
+                        <li>• Find cells with only one possible number</li>
+                        <li>• Use process of elimination</li>
+                        <li>• Look for "naked singles"</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">3. Pencil Marks</h5>
+                      <p class="card-text">Write small numbers in cells to track possible values, then eliminate as you solve.</p>
+                      <ul class="list-unstyled">
+                        <li>• Note all possible numbers for each cell</li>
+                        <li>• Cross out impossible numbers</li>
+                        <li>• Look for patterns in remaining numbers</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- <section> close ============================-->
+      <!-- ============================================-->
+
+
+
+      <!-- ============================================-->
+      <!-- <section> begin ============================-->
+      <section class="py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <h2 class="text-center mb-5">Pro Tips for Sudoku Success</h2>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Start with Easy Puzzles</h5>
+                      <p>Begin with easy puzzles to understand the basic patterns and build confidence before moving to harder levels.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-clock fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Don't Rush</h5>
+                      <p>Take your time and think logically. Sudoku is about patience and systematic thinking, not speed.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-eraser fa-2x text-success"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Use Pencil Marks</h5>
+                      <p>Write small numbers in cells to track possibilities. This helps you see patterns and avoid mistakes.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-redo fa-2x text-info"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Practice Regularly</h5>
+                      <p>The more you practice, the better you'll become at recognizing patterns and applying techniques.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- <section> close ============================-->
+      <!-- ============================================-->
+
+    </main><!-- ===============================================-->
+    <!--    End of Main Content-->
+    <!-- ===============================================-->
+
+
+
+    <!-- ============================================-->
+    <!-- <section> begin ============================-->
+    <section class="py-6">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <h2 class="text-center mb-5">Contact Us</h2>
+            <p class="text-center text-muted mb-5">Have questions about Sudoku or need help with our solver? We'd love to hear from you!</p>
+            
+            <form id="contact-form" class="needs-validation" novalidate>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="firstName" class="form-label">First Name</label>
+                  <input type="text" class="form-control" id="firstName" required>
+                  <div class="invalid-feedback">
+                    Please provide your first name.
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="lastName" class="form-label">Last Name</label>
+                  <input type="text" class="form-control" id="lastName" required>
+                  <div class="invalid-feedback">
+                    Please provide your last name.
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" required>
+                <div class="invalid-feedback">
+                  Please provide a valid email address.
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="subject" class="form-label">Subject</label>
+                <select class="form-select" id="subject" required>
+                  <option value="">Choose a subject</option>
+                  <option value="general">General Question</option>
+                  <option value="technical">Technical Support</option>
+                  <option value="feature">Feature Request</option>
+                  <option value="bug">Bug Report</option>
+                  <option value="other">Other</option>
+                </select>
+                <div class="invalid-feedback">
+                  Please select a subject.
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                <div class="invalid-feedback">
+                  Please provide a message.
+                </div>
+              </div>
+              
+              <div class="text-center">
+                <button class="btn btn-primary btn-lg" type="submit">Send Message</button>
+              </div>
+            </form>
+            
+            <div id="form-success" class="alert alert-success mt-4" style="display: none;">
+              <i class="fas fa-check-circle me-2"></i>
+              Thank you for your message! We'll get back to you soon.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- <section> close ============================-->
+    <!-- ============================================-->
+
+
+
+    <!-- Global Footer -->
+    <div id="global-footer"></div>
+
+
+
+    <!-- ===============================================-->
+    <!--    JavaScripts-->
+    <!-- ===============================================-->
+    <script src="vendors/popper/popper.min.js"></script>
+    <script src="vendors/bootstrap/bootstrap.min.js"></script>
+    <script src="vendors/anchorjs/anchor.min.js"></script>
+    <script src="vendors/is/is.min.js"></script>
+    <script src="vendors/fontawesome/all.min.js"></script>
+    <script src="vendors/lodash/lodash.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+    <script src="vendors/prism/prism.js"></script>
+    <script src="vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/theme.js"></script>
+    
+    <!-- Load Global Footer -->
+    <script>
+      fetch('components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('global-footer').innerHTML = data;
+        })
+        .catch(error => console.error('Error loading footer:', error));
+      
+      // Contact form handling
+      (function() {
+        'use strict';
+        
+        const form = document.getElementById('contact-form');
+        const successMessage = document.getElementById('form-success');
+        
+        form.addEventListener('submit', function(event) {
+          event.preventDefault();
+          event.stopPropagation();
+          
+          if (form.checkValidity()) {
+            // Simulate form submission
+            successMessage.style.display = 'block';
+            form.reset();
+            form.classList.remove('was-validated');
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+              successMessage.style.display = 'none';
+            }, 5000);
+          }
+          
+          form.classList.add('was-validated');
+        });
+      })();
+    </script>
+  </body>
+
+</html>

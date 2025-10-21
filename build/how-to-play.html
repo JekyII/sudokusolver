@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ===============================================-->
+    <!--    Document Title-->
+    <!-- ===============================================-->
+    <title>How to Play Sudoku | Master the Art of Sudoku</title>
+
+    <!-- ===============================================-->
+    <!--    Favicons-->
+    <!-- ===============================================-->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+    <link rel="manifest" href="assets/img/favicons/manifest.json">
+    <meta name="msapplication-TileImage" content="assets/img/favicons/mstile-150x150.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- ===============================================-->
+    <!--    Stylesheets-->
+    <!-- ===============================================-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="vendors/prism/prism.css" rel="stylesheet">
+    <link href="vendors/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="assets/css/theme.min.css" rel="stylesheet" />
+    <link href="assets/css/user.min.css" rel="stylesheet" />
+    <link href="assets/css/sudoku-theme.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- ===============================================-->
+    <!--    Main Content-->
+    <!-- ===============================================-->
+    <main class="main" id="top">
+      <nav class="navbar navbar-expand-lg fixed-top navbar-dark" data-navbar-on-scroll="data-navbar-on-scroll">
+        <div class="container"><a class="navbar-brand" href="index.html"><img src="assets/img/sudoku-logo.svg" alt="SudokuSolver" style="height: 40px;" /></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars text-white fs-3"></i></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="sudoku-game.html">Play Sudoku</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="solve-sudoku.html">Solve Your Sudoku</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="how-to-play.html">How to Play</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="blogs.html">Tips & Strategies</a></li>
+              <li class="nav-item mt-2 mt-lg-0"><a class="nav-link btn btn-light text-black w-md-25 w-50 w-lg-100" aria-current="page" href="solve-sudoku.html">Solve your sudoku</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="bg-dark pt-8">
+        <div class="container">
+          <div class="row align-items-center py-lg-8 py-6">
+            <div class="col-lg-8 text-center text-lg-start mx-auto">
+              <h1 class="text-white fs-5 fs-xl-6">How to Play Sudoku</h1>
+              <p class="text-white py-lg-3 py-2">Learn the rules, master the techniques, and become a Sudoku expert with our comprehensive guide.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Basic Rules Section -->
+      <section class="py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <h2 class="text-center mb-5">Basic Rules</h2>
+              
+              <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-1 fa-3x text-primary mb-3"></i>
+                      <h5 class="card-title">Fill the Grid</h5>
+                      <p class="card-text">Fill the 9×9 grid with digits so that each column, each row, and each of the nine 3×3 subgrids contain all of the digits from 1 to 9.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-2 fa-3x text-success mb-3"></i>
+                      <h5 class="card-title">No Duplicates</h5>
+                      <p class="card-text">Each number can only appear once in each row, column, and 3×3 box. Use logic and deduction to find the correct numbers.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Example -->
+              <div class="text-center mb-5">
+                <h4>Visual Example</h4>
+                <div class="sudoku-grid" style="max-width: 400px; margin: 0 auto;">
+                  <!-- 3x3 example grid -->
+                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background-color: #333;">
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">5</div>
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">3</div>
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">4</div>
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">6</div>
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">7</div>
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">8</div>
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">9</div>
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">1</div>
+                    <div style="width: 40px; height: 40px; background-color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">2</div>
+                  </div>
+                </div>
+                <p class="mt-3 text-muted">Each 3×3 box must contain numbers 1-9</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Strategies Section -->
+      <section class="bg-light py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-10 mx-auto">
+              <h2 class="text-center mb-5">Basic Strategies</h2>
+              
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">1. Scanning</h5>
+                      <p class="card-text">Look for obvious numbers by scanning rows, columns, and boxes for missing digits.</p>
+                      <ul class="list-unstyled">
+                        <li>• Check each row for missing numbers</li>
+                        <li>• Check each column for missing numbers</li>
+                        <li>• Check each 3×3 box for missing numbers</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">2. Cross-hatching</h5>
+                      <p class="card-text">Look for numbers that can only go in one cell within a row, column, or box.</p>
+                      <ul class="list-unstyled">
+                        <li>• Find cells with only one possible number</li>
+                        <li>• Use process of elimination</li>
+                        <li>• Look for "naked singles"</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">3. Pencil Marks</h5>
+                      <p class="card-text">Write small numbers in cells to track possible values, then eliminate as you solve.</p>
+                      <ul class="list-unstyled">
+                        <li>• Note all possible numbers for each cell</li>
+                        <li>• Cross out impossible numbers</li>
+                        <li>• Look for patterns in remaining numbers</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Advanced Techniques Section -->
+      <section class="py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-10 mx-auto">
+              <h2 class="text-center mb-5">Advanced Techniques</h2>
+              
+              <div class="accordion" id="advancedTechniques">
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                      Hidden Singles
+                    </button>
+                  </h2>
+                  <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#advancedTechniques">
+                    <div class="accordion-body">
+                      <p>A hidden single occurs when a number can only go in one cell within a row, column, or box, but it's not immediately obvious because the cell has other possible numbers written in it.</p>
+                      <p><strong>How to find:</strong> Look for a number that appears in only one cell within a row, column, or box, even if that cell has other possible numbers.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                      Naked Pairs
+                    </button>
+                  </h2>
+                  <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#advancedTechniques">
+                    <div class="accordion-body">
+                      <p>When two cells in a row, column, or box contain only the same two possible numbers, you can eliminate those numbers from other cells in the same row, column, or box.</p>
+                      <p><strong>How to use:</strong> If two cells in a row both have only "3" and "7" as possibilities, then "3" and "7" cannot appear in any other cell in that row.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                      X-Wing Technique
+                    </button>
+                  </h2>
+                  <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#advancedTechniques">
+                    <div class="accordion-body">
+                      <p>An advanced technique where if a number appears in only two cells in two different rows (or columns), and those cells are in the same two columns (or rows), then that number cannot appear in any other cell in those columns (or rows).</p>
+                      <p><strong>When to use:</strong> This technique is useful for harder puzzles when basic techniques don't provide enough information.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tips Section -->
+      <section class="bg-light py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <h2 class="text-center mb-5">Pro Tips</h2>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Start with Easy Puzzles</h5>
+                      <p>Begin with easy puzzles to understand the basic patterns and build confidence before moving to harder levels.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-clock fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Don't Rush</h5>
+                      <p>Take your time and think logically. Sudoku is about patience and systematic thinking, not speed.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-eraser fa-2x text-success"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Use Pencil Marks</h5>
+                      <p>Write small numbers in cells to track possibilities. This helps you see patterns and avoid mistakes.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-redo fa-2x text-info"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Practice Regularly</h5>
+                      <p>The more you practice, the better you'll become at recognizing patterns and applying techniques.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action -->
+      <section class="py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+              <h2 class="mb-4">Ready to Start Playing?</h2>
+              <p class="mb-4">Now that you know the basics, put your skills to the test with our interactive Sudoku game!</p>
+              <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="sudoku-game.html" class="btn btn-primary btn-lg">Play Sudoku</a>
+                <a href="solve-sudoku.html" class="btn btn-outline-primary btn-lg">Solve Your Sudoku</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <div id="global-footer"></div>
+
+    <!-- ===============================================-->
+    <!--    JavaScripts-->
+    <!-- ===============================================-->
+    <script src="vendors/popper/popper.min.js"></script>
+    <script src="vendors/bootstrap/bootstrap.min.js"></script>
+    <script src="vendors/anchorjs/anchor.min.js"></script>
+    <script src="vendors/is/is.min.js"></script>
+    <script src="vendors/fontawesome/all.min.js"></script>
+    <script src="vendors/lodash/lodash.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+    <script src="vendors/prism/prism.js"></script>
+    <script src="vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/theme.js"></script>
+    
+    <!-- Load Global Footer -->
+    <script>
+      fetch('components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('global-footer').innerHTML = data;
+        })
+        .catch(error => console.error('Error loading footer:', error));
+    </script>
+  </body>
+
+</html>

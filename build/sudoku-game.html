@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ===============================================-->
+    <!--    Document Title-->
+    <!-- ===============================================-->
+    <title>Sudoku Game | Play & Solve Puzzles Online</title>
+
+    <!-- ===============================================-->
+    <!--    Favicons-->
+    <!-- ===============================================-->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+    <link rel="manifest" href="assets/img/favicons/manifest.json">
+    <meta name="msapplication-TileImage" content="assets/img/favicons/mstile-150x150.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- ===============================================-->
+    <!--    Stylesheets-->
+    <!-- ===============================================-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="vendors/prism/prism.css" rel="stylesheet">
+    <link href="vendors/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="assets/css/theme.min.css" rel="stylesheet" />
+    <link href="assets/css/user.min.css" rel="stylesheet" />
+    <link href="assets/css/sudoku-theme.css" rel="stylesheet" />
+    
+    <style>
+      .sudoku-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      
+      .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 2px;
+        background-color: #333;
+        padding: 10px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+      
+      .sudoku-cell {
+        width: 50px;
+        height: 50px;
+        border: 1px solid #666;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: bold;
+        background-color: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        color: #333;
+      }
+      
+      .sudoku-cell:hover {
+        background-color: #f0f0f0;
+      }
+      
+      .sudoku-cell.selected {
+        background-color: #007bff;
+        color: white;
+      }
+      
+      .sudoku-cell.given {
+        background-color: #e9ecef;
+        font-weight: bold;
+        cursor: default;
+      }
+      
+      .sudoku-cell.error {
+        background-color: #ffebee;
+        color: #c62828;
+      }
+      
+      .sudoku-cell.highlight {
+        background-color: #fff3cd;
+      }
+      
+      .sudoku-cell .notes {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        right: 2px;
+        bottom: 2px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 1px;
+        font-size: 8px;
+        color: #666;
+        pointer-events: none;
+      }
+      
+      .sudoku-cell .note-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+      }
+      
+      .sudoku-controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      
+      .difficulty-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      
+      .number-pad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        max-width: 150px;
+        margin: 0 auto;
+      }
+      
+      .number-btn {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #ddd;
+        background-color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+      }
+      
+      .number-btn:hover {
+        background-color: #f0f0f0;
+      }
+      
+      .timer {
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        margin: 20px 0;
+        color: #007bff;
+      }
+      
+      .game-stats {
+        display: flex;
+        justify-content: space-around;
+        margin: 20px 0;
+        text-align: center;
+      }
+      
+      .stat-item {
+        background-color: #f8f9fa;
+        padding: 10px;
+        border-radius: 8px;
+        min-width: 100px;
+      }
+      
+      .stat-label {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 5px;
+      }
+      
+      .stat-value {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+      }
+      
+      @media (max-width: 768px) {
+        .sudoku-cell {
+          width: 35px;
+          height: 35px;
+          font-size: 14px;
+        }
+        
+        .sudoku-container {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===============================================-->
+    <!--    Main Content-->
+    <!-- ===============================================-->
+    <main class="main" id="top">
+      <nav class="navbar navbar-expand-lg fixed-top navbar-dark" data-navbar-on-scroll="data-navbar-on-scroll">
+        <div class="container"><a class="navbar-brand" href="index.html"><img src="assets/img/sudoku-logo.svg" alt="SudokuSolver" style="height: 40px;" /></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars text-white fs-3"></i></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="sudoku-game.html">Play Sudoku</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="solve-sudoku.html">Solve Your Sudoku</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="how-to-play.html">How to Play</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="blogs.html">Tips & Strategies</a></li>
+              <li class="nav-item mt-2 mt-lg-0"><a class="nav-link btn btn-light text-black w-md-25 w-50 w-lg-100" aria-current="page" href="solve-sudoku.html">Solve your sudoku</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="bg-dark pt-8">
+        <div class="container">
+          <div class="row align-items-center py-lg-8 py-6">
+            <div class="col-lg-8 text-center text-lg-start mx-auto">
+              <h1 class="text-white fs-5 fs-xl-6">Play Sudoku Online</h1>
+              <p class="text-white py-lg-3 py-2">Challenge your mind with our interactive Sudoku game. Choose your difficulty level and start solving puzzles!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Section -->
+      <section class="py-6">
+        <div class="container">
+          <div class="sudoku-container">
+            <!-- Difficulty Selection -->
+            <div class="difficulty-buttons">
+              <button class="btn btn-outline-primary difficulty-btn" onclick="setDifficulty('easy')" id="easy-btn">Easy</button>
+              <button class="btn btn-outline-warning difficulty-btn" onclick="setDifficulty('medium')" id="medium-btn">Medium</button>
+              <button class="btn btn-outline-danger difficulty-btn" onclick="setDifficulty('hard')" id="hard-btn">Hard</button>
+              <button class="btn btn-outline-dark difficulty-btn" onclick="setDifficulty('extreme')" id="extreme-btn">Extreme</button>
+            </div>
+
+            <!-- Timer -->
+            <div class="timer" id="timer">00:00</div>
+
+            <!-- Game Stats -->
+            <div class="game-stats">
+              <div class="stat-item">
+                <div class="stat-label">Score</div>
+                <div class="stat-value" id="score">0</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Moves</div>
+                <div class="stat-value" id="moves">0</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Errors</div>
+                <div class="stat-value" id="errors">0</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Difficulty</div>
+                <div class="stat-value" id="current-difficulty">Easy</div>
+              </div>
+            </div>
+
+            <!-- Sudoku Grid -->
+            <div class="sudoku-grid" id="sudoku-grid">
+              <!-- Grid will be generated by JavaScript -->
+            </div>
+
+            <!-- Controls -->
+            <div class="sudoku-controls">
+              <button class="btn btn-primary" onclick="newGame()">New Game</button>
+              <button class="btn btn-success" onclick="solvePuzzle()">Solve</button>
+              <button class="btn btn-warning" onclick="checkSolution()">Check</button>
+              <button class="btn btn-info" onclick="hint()">Hint</button>
+              <button class="btn btn-secondary" onclick="clearBoard()">Clear</button>
+              <button class="btn btn-outline-primary" id="notes-btn" onclick="toggleNotes()">Notes: Off</button>
+            </div>
+
+            <!-- Number Pad -->
+            <div class="number-pad">
+              <button class="number-btn" onclick="selectNumber(1)">1</button>
+              <button class="number-btn" onclick="selectNumber(2)">2</button>
+              <button class="number-btn" onclick="selectNumber(3)">3</button>
+              <button class="number-btn" onclick="selectNumber(4)">4</button>
+              <button class="number-btn" onclick="selectNumber(5)">5</button>
+              <button class="number-btn" onclick="selectNumber(6)">6</button>
+              <button class="number-btn" onclick="selectNumber(7)">7</button>
+              <button class="number-btn" onclick="selectNumber(8)">8</button>
+              <button class="number-btn" onclick="selectNumber(9)">9</button>
+              <button class="number-btn" onclick="selectNumber(0)" style="grid-column: 2;">Clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <div id="global-footer"></div>
+
+    <!-- ===============================================-->
+    <!--    JavaScripts-->
+    <!-- ===============================================-->
+    <script src="vendors/popper/popper.min.js"></script>
+    <script src="vendors/bootstrap/bootstrap.min.js"></script>
+    <script src="vendors/anchorjs/anchor.min.js"></script>
+    <script src="vendors/is/is.min.js"></script>
+    <script src="vendors/fontawesome/all.min.js"></script>
+    <script src="vendors/lodash/lodash.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+    <script src="vendors/prism/prism.js"></script>
+    <script src="vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/theme.js"></script>
+    
+    <script>
+      // Sudoku Game Logic
+      let sudokuBoard = [];
+      let originalBoard = [];
+      let selectedCell = null;
+      let gameStartTime = null;
+      let timerInterval = null;
+      let moves = 0;
+      let errors = 0;
+      let score = 0;
+      let currentDifficulty = 'easy';
+      let notesMode = false;
+      let cellNotes = Array(9).fill().map(() => Array(9).fill().map(() => new Set()));
+      let difficultyMultipliers = {
+        'easy': 1,
+        'medium': 2,
+        'hard': 3,
+        'extreme': 5
+      };
+
+      // Initialize the game
+      function initGame() {
+        createGrid();
+        newGame();
+        startTimer();
+      }
+
+      // Create the Sudoku grid
+      function createGrid() {
+        const grid = document.getElementById('sudoku-grid');
+        grid.innerHTML = '';
+        
+        for (let i = 0; i < 81; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'sudoku-cell';
+          cell.dataset.index = i;
+          cell.addEventListener('click', () => selectCell(i));
+          grid.appendChild(cell);
+        }
+      }
+
+      // Select a cell
+      function selectCell(index) {
+        // Remove previous selection
+        if (selectedCell !== null) {
+          document.querySelectorAll('.sudoku-cell')[selectedCell].classList.remove('selected');
+        }
+        
+        selectedCell = index;
+        const cell = document.querySelectorAll('.sudoku-cell')[selectedCell];
+        cell.classList.add('selected');
+        
+        // Add visual feedback
+        cell.style.transform = 'scale(1.05)';
+        setTimeout(() => {
+          cell.style.transform = 'scale(1)';
+        }, 150);
+      }
+
+      // Select a number
+      function selectNumber(num) {
+        if (selectedCell === null) {
+          console.log('No cell selected');
+          return;
+        }
+        
+        const cell = document.querySelectorAll('.sudoku-cell')[selectedCell];
+        const row = Math.floor(selectedCell / 9);
+        const col = selectedCell % 9;
+        
+        console.log(`Selecting number ${num} at row ${row}, col ${col}`);
+        
+        if (originalBoard[row][col] !== 0) {
+          console.log('Cannot modify given number');
+          return; // Can't modify given numbers
+        }
+        
+        if (notesMode) {
+          // Handle notes mode
+          if (num === 0) {
+            cellNotes[row][col].clear();
+          } else {
+            if (cellNotes[row][col].has(num)) {
+              cellNotes[row][col].delete(num);
+            } else {
+              cellNotes[row][col].add(num);
+            }
+          }
+          updateCellNotes(row, col);
+        } else {
+          // Handle normal input mode
+          if (num === 0) {
+            sudokuBoard[row][col] = 0;
+            cell.textContent = '';
+            cell.classList.remove('error');
+            // Clear notes when clearing cell
+            cellNotes[row][col].clear();
+            updateCellNotes(row, col);
+            console.log('Cell cleared');
+          } else {
+            if (isValidMove(row, col, num)) {
+              sudokuBoard[row][col] = num;
+              cell.textContent = num;
+              cell.classList.remove('error');
+              // Clear notes when placing number
+              cellNotes[row][col].clear();
+              updateCellNotes(row, col);
+              moves++;
+              updateScore(10 * difficultyMultipliers[currentDifficulty]); // Points for correct move
+              document.getElementById('moves').textContent = moves;
+              document.getElementById('score').textContent = score;
+              console.log(`Number ${num} placed successfully`);
+            } else {
+              cell.classList.add('error');
+              errors++;
+              updateScore(-5 * difficultyMultipliers[currentDifficulty]); // Penalty for error
+              document.getElementById('errors').textContent = errors;
+              document.getElementById('score').textContent = score;
+              setTimeout(() => cell.classList.remove('error'), 1000);
+              console.log(`Invalid move: ${num} at row ${row}, col ${col}`);
+            }
+          }
+        }
+        
+        if (isComplete()) {
+          const completionBonus = Math.max(0, 1000 - Math.floor((Date.now() - gameStartTime) / 1000)) * difficultyMultipliers[currentDifficulty];
+          updateScore(completionBonus);
+          alert(`Congratulations! You solved the puzzle!\nFinal Score: ${score}\nTime: ${document.getElementById('timer').textContent}`);
+          stopTimer();
+        }
+      }
+      
+      // Update score
+      function updateScore(points) {
+        score = Math.max(0, score + points);
+        document.getElementById('score').textContent = score;
+      }
+      
+      // Toggle notes mode
+      function toggleNotes() {
+        notesMode = !notesMode;
+        const notesBtn = document.getElementById('notes-btn');
+        if (notesMode) {
+          notesBtn.textContent = 'Notes: On';
+          notesBtn.classList.remove('btn-outline-primary');
+          notesBtn.classList.add('btn-primary');
+        } else {
+          notesBtn.textContent = 'Notes: Off';
+          notesBtn.classList.remove('btn-primary');
+          notesBtn.classList.add('btn-outline-primary');
+        }
+      }
+      
+      // Update cell notes display
+      function updateCellNotes(row, col) {
+        const cellIndex = row * 9 + col;
+        const cell = document.querySelectorAll('.sudoku-cell')[cellIndex];
+        
+        // Remove existing notes
+        const existingNotes = cell.querySelector('.notes');
+        if (existingNotes) {
+          existingNotes.remove();
+        }
+        
+        // Add notes if any exist
+        if (cellNotes[row][col].size > 0) {
+          const notesDiv = document.createElement('div');
+          notesDiv.className = 'notes';
+          
+          for (let i = 1; i <= 9; i++) {
+            const noteDiv = document.createElement('div');
+            noteDiv.className = 'note-number';
+            if (cellNotes[row][col].has(i)) {
+              noteDiv.textContent = i;
+            }
+            notesDiv.appendChild(noteDiv);
+          }
+          
+          cell.appendChild(notesDiv);
+        }
+      }
+
+      // Check if a move is valid
+      function isValidMove(row, col, num) {
+        // Check row
+        for (let i = 0; i < 9; i++) {
+          if (sudokuBoard[row][i] === num && i !== col) return false;
+        }
+        
+        // Check column
+        for (let i = 0; i < 9; i++) {
+          if (sudokuBoard[i][col] === num && i !== row) return false;
+        }
+        
+        // Check 3x3 box
+        const boxRow = Math.floor(row / 3) * 3;
+        const boxCol = Math.floor(col / 3) * 3;
+        for (let i = boxRow; i < boxRow + 3; i++) {
+          for (let j = boxCol; j < boxCol + 3; j++) {
+            if (sudokuBoard[i][j] === num && (i !== row || j !== col)) return false;
+          }
+        }
+        
+        return true;
+      }
+
+      // Check if puzzle is complete
+      function isComplete() {
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if (sudokuBoard[i][j] === 0) return false;
+          }
+        }
+        return true;
+      }
+
+      // Generate a new puzzle
+      function newGame() {
+        sudokuBoard = Array(9).fill().map(() => Array(9).fill(0));
+        originalBoard = Array(9).fill().map(() => Array(9).fill(0));
+        cellNotes = Array(9).fill().map(() => Array(9).fill().map(() => new Set()));
+        
+        generatePuzzle();
+        updateDisplay();
+        moves = 0;
+        errors = 0;
+        score = 0;
+        notesMode = false;
+        document.getElementById('moves').textContent = moves;
+        document.getElementById('errors').textContent = errors;
+        document.getElementById('score').textContent = score;
+        document.getElementById('notes-btn').textContent = 'Notes: Off';
+        document.getElementById('notes-btn').classList.remove('btn-primary');
+        document.getElementById('notes-btn').classList.add('btn-outline-primary');
+        selectedCell = null;
+        startTimer();
+      }
+
+      // Generate puzzle based on difficulty
+      function generatePuzzle() {
+        // Fill the board with a valid solution
+        fillBoard();
+        
+        // Remove numbers based on difficulty
+        let cellsToRemove;
+        switch(currentDifficulty) {
+          case 'easy': cellsToRemove = 30; break;
+          case 'medium': cellsToRemove = 45; break;
+          case 'hard': cellsToRemove = 55; break;
+          case 'extreme': cellsToRemove = 65; break;
+        }
+        
+        // Copy solution to original board
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            originalBoard[i][j] = sudokuBoard[i][j];
+          }
+        }
+        
+        // Remove random cells
+        const positions = [];
+        for (let i = 0; i < 81; i++) positions.push(i);
+        positions.sort(() => Math.random() - 0.5);
+        
+        for (let i = 0; i < cellsToRemove; i++) {
+          const pos = positions[i];
+          const row = Math.floor(pos / 9);
+          const col = pos % 9;
+          sudokuBoard[row][col] = 0;
+        }
+      }
+
+      // Fill the board with a valid solution
+      function fillBoard() {
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if (sudokuBoard[i][j] === 0) {
+              const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+              numbers.sort(() => Math.random() - 0.5);
+              
+              for (let num of numbers) {
+                if (isValidMove(i, j, num)) {
+                  sudokuBoard[i][j] = num;
+                  if (fillBoard()) return true;
+                  sudokuBoard[i][j] = 0;
+                }
+              }
+              return false;
+            }
+          }
+        }
+        return true;
+      }
+
+      // Update the display
+      function updateDisplay() {
+        for (let i = 0; i < 81; i++) {
+          const cell = document.querySelectorAll('.sudoku-cell')[i];
+          const row = Math.floor(i / 9);
+          const col = i % 9;
+          const value = sudokuBoard[row][col];
+          
+          cell.textContent = value || '';
+          cell.classList.remove('given', 'error', 'highlight');
+          
+          if (originalBoard[row][col] !== 0) {
+            cell.classList.add('given');
+          }
+        }
+      }
+
+      // Set difficulty
+      function setDifficulty(difficulty) {
+        currentDifficulty = difficulty;
+        document.getElementById('current-difficulty').textContent = difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
+        
+        // Update button states
+        document.querySelectorAll('.difficulty-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        document.getElementById(difficulty + '-btn').classList.add('active');
+        
+        newGame();
+      }
+
+      // Solve the puzzle
+      function solvePuzzle() {
+        if (solveSudoku()) {
+          updateDisplay();
+          alert('Puzzle solved!');
+        } else {
+          alert('No solution found!');
+        }
+      }
+
+      // Solve using backtracking
+      function solveSudoku() {
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if (sudokuBoard[i][j] === 0) {
+              for (let num = 1; num <= 9; num++) {
+                if (isValidMove(i, j, num)) {
+                  sudokuBoard[i][j] = num;
+                  if (solveSudoku()) return true;
+                  sudokuBoard[i][j] = 0;
+                }
+              }
+              return false;
+            }
+          }
+        }
+        return true;
+      }
+
+      // Check current solution
+      function checkSolution() {
+        let isValid = true;
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if (sudokuBoard[i][j] !== 0 && !isValidMove(i, j, sudokuBoard[i][j])) {
+              isValid = false;
+              document.querySelectorAll('.sudoku-cell')[i * 9 + j].classList.add('error');
+            }
+          }
+        }
+        
+        if (isValid) {
+          alert('Solution is correct!');
+        } else {
+          alert('There are errors in your solution.');
+          setTimeout(() => {
+            document.querySelectorAll('.sudoku-cell').forEach(cell => cell.classList.remove('error'));
+          }, 2000);
+        }
+      }
+
+      // Provide a hint
+      function hint() {
+        const emptyCells = [];
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if (sudokuBoard[i][j] === 0) {
+              emptyCells.push({row: i, col: j});
+            }
+          }
+        }
+        
+        if (emptyCells.length === 0) return;
+        
+        const randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+        const cellIndex = randomCell.row * 9 + randomCell.col;
+        
+        // Find a valid number for this cell
+        for (let num = 1; num <= 9; num++) {
+          if (isValidMove(randomCell.row, randomCell.col, num)) {
+            sudokuBoard[randomCell.row][randomCell.col] = num;
+            document.querySelectorAll('.sudoku-cell')[cellIndex].textContent = num;
+            document.querySelectorAll('.sudoku-cell')[cellIndex].classList.add('highlight');
+            setTimeout(() => {
+              document.querySelectorAll('.sudoku-cell')[cellIndex].classList.remove('highlight');
+            }, 2000);
+            break;
+          }
+        }
+      }
+
+      // Clear the board
+      function clearBoard() {
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if (originalBoard[i][j] === 0) {
+              sudokuBoard[i][j] = 0;
+            }
+          }
+        }
+        updateDisplay();
+        moves = 0;
+        errors = 0;
+        score = 0;
+        document.getElementById('moves').textContent = moves;
+        document.getElementById('errors').textContent = errors;
+        document.getElementById('score').textContent = score;
+      }
+
+      // Timer functions
+      function startTimer() {
+        gameStartTime = Date.now();
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimer() {
+        if (gameStartTime) {
+          const elapsed = Math.floor((Date.now() - gameStartTime) / 1000);
+          const minutes = Math.floor(elapsed / 60);
+          const seconds = elapsed % 60;
+          document.getElementById('timer').textContent = 
+            `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+      }
+
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (selectedCell === null) return;
+        
+        if (e.key >= '1' && e.key <= '9') {
+          selectNumber(parseInt(e.key));
+        } else if (e.key === '0' || e.key === 'Delete' || e.key === 'Backspace') {
+          selectNumber(0);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || 
+                   e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          moveSelection(e.key);
+        }
+      });
+
+      function moveSelection(direction) {
+        if (selectedCell === null) return;
+        
+        let newIndex = selectedCell;
+        switch(direction) {
+          case 'ArrowUp': newIndex = Math.max(0, selectedCell - 9); break;
+          case 'ArrowDown': newIndex = Math.min(80, selectedCell + 9); break;
+          case 'ArrowLeft': newIndex = Math.max(0, selectedCell - 1); break;
+          case 'ArrowRight': newIndex = Math.min(80, selectedCell + 1); break;
+        }
+        
+        selectCell(newIndex);
+      }
+
+      // Initialize the game when page loads
+      document.addEventListener('DOMContentLoaded', function() {
+        initGame();
+        
+        // Load global footer
+        fetch('components/footer.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('global-footer').innerHTML = data;
+          })
+          .catch(error => console.error('Error loading footer:', error));
+      });
+    </script>
+  </body>
+
+</html>

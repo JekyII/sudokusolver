@@ -1,0 +1,33 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="200" height="60" fill="#8B4513" rx="8"/>
+  
+  <!-- Sudoku Grid Icon -->
+  <g transform="translate(10, 10)">
+    <!-- Main grid background -->
+    <rect x="0" y="0" width="40" height="40" fill="#F5F5DC" stroke="#8B7355" stroke-width="2" rx="2"/>
+    
+    <!-- 3x3 grid lines -->
+    <line x1="13.33" y1="0" x2="13.33" y2="40" stroke="#8B4513" stroke-width="2"/>
+    <line x1="26.67" y1="0" x2="26.67" y2="40" stroke="#8B4513" stroke-width="2"/>
+    <line x1="0" y1="13.33" x2="40" y2="13.33" stroke="#8B4513" stroke-width="2"/>
+    <line x1="0" y1="26.67" x2="40" y2="26.67" stroke="#8B4513" stroke-width="2"/>
+    
+    <!-- Sample numbers -->
+    <text x="6" y="12" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">5</text>
+    <text x="20" y="12" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">3</text>
+    <text x="34" y="12" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">7</text>
+    <text x="6" y="25" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">6</text>
+    <text x="20" y="25" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">1</text>
+    <text x="34" y="25" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">9</text>
+    <text x="6" y="38" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">8</text>
+    <text x="20" y="38" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">4</text>
+    <text x="34" y="38" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#8B4513">2</text>
+  </g>
+  
+  <!-- Brand Name -->
+  <text x="65" y="25" font-family="Inconsolata, monospace" font-size="18" font-weight="bold" fill="#F5F5DC">SudokuSolver</text>
+  <text x="65" y="40" font-family="Inconsolata, monospace" font-size="10" fill="#D2B48C">AI-Powered Puzzle Master</text>
+</svg>
+
+

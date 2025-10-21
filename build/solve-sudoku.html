@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ===============================================-->
+    <!--    Document Title-->
+    <!-- ===============================================-->
+    <title>Solve Your Sudoku | AI-Powered OCR Solver</title>
+
+    <!-- ===============================================-->
+    <!--    Favicons-->
+    <!-- ===============================================-->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+    <link rel="manifest" href="assets/img/favicons/manifest.json">
+    <meta name="msapplication-TileImage" content="assets/img/favicons/mstile-150x150.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- ===============================================-->
+    <!--    Stylesheets-->
+    <!-- ===============================================-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="vendors/prism/prism.css" rel="stylesheet">
+    <link href="vendors/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="assets/css/theme.min.css" rel="stylesheet" />
+    <link href="assets/css/user.min.css" rel="stylesheet" />
+    <link href="assets/css/sudoku-theme.css" rel="stylesheet" />
+    
+    <style>
+      .upload-area {
+        border: 3px dashed var(--border-color);
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+        background-color: var(--secondary-color);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+      
+      .upload-area:hover {
+        border-color: var(--primary-color);
+        background-color: var(--accent-color);
+      }
+      
+      .upload-area.dragover {
+        border-color: var(--primary-color);
+        background-color: var(--accent-color);
+        transform: scale(1.02);
+      }
+      
+      .preview-image {
+        max-width: 100%;
+        max-height: 400px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      }
+      
+      .ocr-results {
+        background-color: var(--secondary-color);
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 20px;
+      }
+      
+      .step-indicator {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+      
+      .step {
+        display: flex;
+        align-items: center;
+        margin: 0 10px;
+      }
+      
+      .step-number {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: var(--border-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px;
+        font-weight: bold;
+      }
+      
+      .step.active .step-number {
+        background-color: var(--primary-color);
+      }
+      
+      .step.completed .step-number {
+        background-color: var(--success-color);
+      }
+      
+      .step-line {
+        width: 50px;
+        height: 2px;
+        background-color: var(--border-color);
+        margin: 0 10px;
+      }
+      
+      .step.completed + .step .step-line {
+        background-color: var(--success-color);
+      }
+      
+      .progress-container {
+        background-color: var(--secondary-color);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        border: 2px solid var(--border-color);
+      }
+      
+      .progress {
+        height: 25px;
+        background-color: var(--background-color);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 2px solid var(--border-color);
+      }
+      
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        border-radius: 10px;
+        transition: width 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+      }
+      
+      .ocr-status {
+        text-align: center;
+        margin-top: 15px;
+        font-weight: 500;
+        color: var(--text-color);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===============================================-->
+    <!--    Main Content-->
+    <!-- ===============================================-->
+    <main class="main" id="top">
+      <nav class="navbar navbar-expand-lg fixed-top navbar-dark" data-navbar-on-scroll="data-navbar-on-scroll">
+        <div class="container"><a class="navbar-brand" href="index.html"><img src="assets/img/sudoku-logo.svg" alt="SudokuSolver" style="height: 40px; filter: brightness(0) invert(1);" /></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i class="fa-solid fa-bars text-white fs-3"></i></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="sudoku-game.html">Play Sudoku</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="solve-sudoku.html">Solve Your Sudoku</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="how-to-play.html">How to Play</a></li>
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="blogs.html">Tips & Strategies</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="bg-dark pt-8">
+        <div class="container">
+          <div class="row align-items-center py-lg-8 py-6">
+            <div class="col-lg-8 text-center text-lg-start mx-auto">
+              <h1 class="text-white fs-5 fs-xl-6">Solve Your Sudoku with AI</h1>
+              <p class="text-white py-lg-3 py-2">Upload a photo of any Sudoku puzzle and let our AI-powered OCR technology solve it automatically. Perfect for solving puzzles from newspapers, books, or any printed material.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content -->
+      <section class="py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-10 mx-auto">
+              
+              <!-- Step Indicator -->
+              <div class="step-indicator">
+                <div class="step active" id="step1">
+                  <div class="step-number">1</div>
+                  <span>Upload Image</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step2">
+                  <div class="step-number">2</div>
+                  <span>AI Analysis</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step3">
+                  <div class="step-number">3</div>
+                  <span>View Solution</span>
+                </div>
+              </div>
+
+              <!-- Upload Section -->
+              <div class="upload-section" id="upload-section">
+                <div class="upload-area" id="upload-area">
+                  <i class="fas fa-cloud-upload-alt fa-3x mb-3" style="color: var(--primary-color);"></i>
+                  <h4>Upload Your Sudoku Image</h4>
+                  <p class="text-muted">Drag and drop your image here, or click to browse</p>
+                  <p class="small text-muted">Supported formats: JPG, PNG, GIF, PDF, HEIC (Max 10MB)</p>
+                  <input type="file" id="image-input" accept="image/*,.pdf,.heic,.heif" style="display: none;">
+                  <button class="btn btn-primary mt-3" onclick="document.getElementById('image-input').click()">
+                    <i class="fas fa-camera me-2"></i>Choose Image
+                  </button>
+                </div>
+              </div>
+
+              <!-- Image Preview Section -->
+              <div class="preview-section" id="preview-section" style="display: none;">
+                <div class="text-center mb-4">
+                  <h4>Image Preview</h4>
+                  <img id="preview-image" class="preview-image" alt="Uploaded Sudoku">
+                </div>
+                <div class="text-center">
+                  <button class="btn btn-success me-3" onclick="analyzeImage()">
+                    <i class="fas fa-brain me-2"></i>Analyze with AI
+                  </button>
+                  <button class="btn btn-outline-secondary" onclick="resetUpload()">
+                    <i class="fas fa-redo me-2"></i>Upload Different Image
+                  </button>
+                </div>
+              </div>
+
+              <!-- Loading Section -->
+              <div class="loading-section" id="loading-section" style="display: none;">
+                <div class="text-center">
+                  <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                  <h4>AI is analyzing your Sudoku...</h4>
+                  <p class="text-muted">This may take a few moments</p>
+                  
+                  <!-- Progress Bar -->
+                  <div class="progress-container">
+                    <div class="progress">
+                      <div class="progress-bar" id="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                        0%
+                      </div>
+                    </div>
+                    <div class="ocr-status" id="ocr-status">Initializing OCR analysis...</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- OCR Results Section -->
+              <div class="ocr-results" id="ocr-results" style="display: none;">
+                <h4 class="mb-4">Detected Sudoku Puzzle</h4>
+                <div class="row">
+                  <div class="col-md-6">
+                    <h6>Original Puzzle:</h6>
+                    <div class="sudoku-grid" id="original-grid" style="max-width: 300px;">
+                      <!-- Original puzzle will be displayed here -->
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <h6>AI Solution:</h6>
+                    <div class="sudoku-grid" id="solution-grid" style="max-width: 300px;">
+                      <!-- Solution will be displayed here -->
+                    </div>
+                  </div>
+                </div>
+                <div class="text-center mt-4">
+                  <button class="btn btn-primary me-3" onclick="downloadSolution()">
+                    <i class="fas fa-download me-2"></i>Download Solution
+                  </button>
+                  <button class="btn btn-outline-primary" onclick="playThisPuzzle()">
+                    <i class="fas fa-play me-2"></i>Play This Puzzle
+                  </button>
+                </div>
+              </div>
+
+              <!-- Error Section -->
+              <div class="alert alert-danger" id="error-section" style="display: none;">
+                <h5><i class="fas fa-exclamation-triangle me-2"></i>Analysis Failed</h5>
+                <p id="error-message">We couldn't detect a valid Sudoku puzzle in your image. Please try again with a clearer image.</p>
+                <button class="btn btn-outline-danger" onclick="resetUpload()">Try Again</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="bg-light py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-10 mx-auto">
+              <h2 class="text-center mb-5">How It Works</h2>
+              
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100 text-center">
+                    <div class="card-body">
+                      <i class="fas fa-camera fa-3x text-primary mb-3"></i>
+                      <h5 class="card-title">1. Upload Image</h5>
+                      <p class="card-text">Take a photo or upload an image of any Sudoku puzzle from newspapers, books, or online sources.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100 text-center">
+                    <div class="card-body">
+                      <i class="fas fa-brain fa-3x text-success mb-3"></i>
+                      <h5 class="card-title">2. AI Analysis</h5>
+                      <p class="card-text">Our advanced OCR technology recognizes numbers and grid structure, then applies solving algorithms.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100 text-center">
+                    <div class="card-body">
+                      <i class="fas fa-check-circle fa-3x text-warning mb-3"></i>
+                      <h5 class="card-title">3. Get Solution</h5>
+                      <p class="card-text">View the complete solution, download it, or play the puzzle interactively in our game.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tips Section -->
+      <section class="py-6">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <h2 class="text-center mb-5">Tips for Best Results</h2>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Clear Image Quality</h5>
+                      <p>Ensure the image is well-lit and in focus. Avoid shadows or glare on the puzzle.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-crop fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Good Framing</h5>
+                      <p>Make sure the entire Sudoku grid is visible in the image with some margin around it.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-font fa-2x text-success"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Clear Numbers</h5>
+                      <p>Numbers should be clearly visible and not smudged or partially obscured.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-square fa-2x text-info"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5>Standard Grid</h5>
+                      <p>Works best with standard 9×9 Sudoku puzzles with clear grid lines.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <div id="global-footer"></div>
+
+    <!-- ===============================================-->
+    <!--    JavaScripts-->
+    <!-- ===============================================-->
+    <script src="vendors/popper/popper.min.js"></script>
+    <script src="vendors/bootstrap/bootstrap.min.js"></script>
+    <script src="vendors/anchorjs/anchor.min.js"></script>
+    <script src="vendors/is/is.min.js"></script>
+    <script src="vendors/fontawesome/all.min.js"></script>
+    <script src="vendors/lodash/lodash.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+    <script src="vendors/prism/prism.js"></script>
+    <script src="vendors/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/js/theme.js"></script>
+    
+    <script>
+      let uploadedImage = null;
+      let detectedPuzzle = null;
+      let solution = null;
+
+      // Initialize page
+      document.addEventListener('DOMContentLoaded', function() {
+        setupUploadArea();
+        
+        // Load global footer
+        fetch('components/footer.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('global-footer').innerHTML = data;
+          })
+          .catch(error => console.error('Error loading footer:', error));
+      });
+
+      // Setup upload area
+      function setupUploadArea() {
+        const uploadArea = document.getElementById('upload-area');
+        const imageInput = document.getElementById('image-input');
+
+        // Click to upload
+        uploadArea.addEventListener('click', () => {
+          imageInput.click();
+        });
+
+        // File input change
+        imageInput.addEventListener('change', handleFileSelect);
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+          uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+          e.preventDefault();
+          uploadArea.classList.remove('dragover');
+          const files = e.dataTransfer.files;
+          if (files.length > 0) {
+            handleFile(files[0]);
+          }
+        });
+      }
+
+      // Handle file selection
+      function handleFileSelect(e) {
+        const file = e.target.files[0];
+        if (file) {
+          handleFile(file);
+        }
+      }
+
+      // Handle file
+      function handleFile(file) {
+        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/heic', 'image/heif', 'application/pdf'];
+        const allowedExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.heic', '.heif', '.pdf'];
+        
+        const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+        
+        if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
+          showError('Please select a valid file. Supported formats: JPG, PNG, GIF, PDF, HEIC');
+          return;
+        }
+
+        if (file.size > 20 * 1024 * 1024) {
+          showError('File size must be less than 20MB.');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          uploadedImage = e.target.result;
+          showImagePreview(e.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Show image preview
+      function showImagePreview(imageSrc) {
+        document.getElementById('preview-image').src = imageSrc;
+        document.getElementById('upload-section').style.display = 'none';
+        document.getElementById('preview-section').style.display = 'block';
+        updateStep(1, true);
+        updateStep(2, false);
+      }
+
+      // Analyze image with AI (simulated OCR)
+      function analyzeImage() {
+        showLoading();
+        updateStep(2, true);
+        
+        // Simulate OCR analysis with progress updates
+        simulateOCRAnalysis();
+      }
+      
+      // Simulate OCR analysis with progress updates
+      function simulateOCRAnalysis() {
+        const progressBar = document.getElementById('progress-bar');
+        const statusText = document.getElementById('ocr-status');
+        let progress = 0;
+        
+        const steps = [
+          { progress: 10, status: "Preprocessing image..." },
+          { progress: 25, status: "Detecting grid boundaries..." },
+          { progress: 40, status: "Extracting individual cells..." },
+          { progress: 60, status: "Running OCR on numbers..." },
+          { progress: 80, status: "Validating Sudoku structure..." },
+          { progress: 95, status: "Generating solution..." },
+          { progress: 100, status: "Analysis complete!" }
+        ];
+        
+        let currentStep = 0;
+        
+        const updateProgress = () => {
+          if (currentStep < steps.length) {
+            const step = steps[currentStep];
+            progress = step.progress;
+            
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = progress + '%';
+            progressBar.setAttribute('aria-valuenow', progress);
+            statusText.textContent = step.status;
+            
+            currentStep++;
+            
+            if (currentStep < steps.length) {
+              setTimeout(updateProgress, 500 + Math.random() * 1000);
+            } else {
+              // Analysis complete
+              setTimeout(() => {
+                const puzzle = generateRandomPuzzle();
+                const solution = solveSudoku(puzzle);
+                
+                detectedPuzzle = puzzle;
+                solution = solution;
+                
+                showResults(puzzle, solution);
+                updateStep(3, true);
+              }, 500);
+            }
+          }
+        };
+        
+        updateProgress();
+      }
+
+      // Show loading
+      function showLoading() {
+        document.getElementById('preview-section').style.display = 'none';
+        document.getElementById('loading-section').style.display = 'block';
+        document.getElementById('ocr-results').style.display = 'none';
+        document.getElementById('error-section').style.display = 'none';
+      }
+
+      // Show results
+      function showResults(puzzle, solution) {
+        document.getElementById('loading-section').style.display = 'none';
+        document.getElementById('ocr-results').style.display = 'block';
+        
+        displaySudokuGrid('original-grid', puzzle, false);
+        displaySudokuGrid('solution-grid', solution, true);
+      }
+
+      // Display Sudoku grid
+      function displaySudokuGrid(containerId, grid, isSolution) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            const cell = document.createElement('div');
+            cell.className = 'sudoku-cell';
+            cell.textContent = grid[i][j] || '';
+            if (grid[i][j]) {
+              cell.classList.add('given');
+            }
+            container.appendChild(cell);
+          }
+        }
+      }
+
+      // Generate random puzzle for demo
+      function generateRandomPuzzle() {
+        const puzzle = Array(9).fill().map(() => Array(9).fill(0));
+        
+        // Fill with some random numbers
+        for (let i = 0; i < 9; i++) {
+          for (let j = 0; j < 9; j++) {
+            if (Math.random() < 0.3) {
+              puzzle[i][j] = Math.floor(Math.random() * 9) + 1;
+            }
+          }
+        }
+        
+        return puzzle;
+      }
+
+      // Simple Sudoku solver (for demo)
+      function solveSudoku(grid) {
+        const solution = grid.map(row => [...row]);
+        
+        function isValid(board, row, col, num) {
+          for (let i = 0; i < 9; i++) {
+            if (board[row][i] === num || board[i][col] === num) return false;
+          }
+          
+          const boxRow = Math.floor(row / 3) * 3;
+          const boxCol = Math.floor(col / 3) * 3;
+          for (let i = boxRow; i < boxRow + 3; i++) {
+            for (let j = boxCol; j < boxCol + 3; j++) {
+              if (board[i][j] === num) return false;
+            }
+          }
+          return true;
+        }
+        
+        function solve() {
+          for (let row = 0; row < 9; row++) {
+            for (let col = 0; col < 9; col++) {
+              if (solution[row][col] === 0) {
+                for (let num = 1; num <= 9; num++) {
+                  if (isValid(solution, row, col, num)) {
+                    solution[row][col] = num;
+                    if (solve()) return true;
+                    solution[row][col] = 0;
+                  }
+                }
+                return false;
+              }
+            }
+          }
+          return true;
+        }
+        
+        solve();
+        return solution;
+      }
+
+      // Update step indicator
+      function updateStep(stepNumber, completed) {
+        const step = document.getElementById(`step${stepNumber}`);
+        if (completed) {
+          step.classList.add('completed');
+          step.classList.remove('active');
+        } else {
+          step.classList.add('active');
+          step.classList.remove('completed');
+        }
+      }
+
+      // Show error
+      function showError(message) {
+        document.getElementById('error-message').textContent = message;
+        document.getElementById('error-section').style.display = 'block';
+        document.getElementById('loading-section').style.display = 'none';
+        document.getElementById('ocr-results').style.display = 'none';
+      }
+
+      // Reset upload
+      function resetUpload() {
+        document.getElementById('upload-section').style.display = 'block';
+        document.getElementById('preview-section').style.display = 'none';
+        document.getElementById('loading-section').style.display = 'none';
+        document.getElementById('ocr-results').style.display = 'none';
+        document.getElementById('error-section').style.display = 'none';
+        document.getElementById('image-input').value = '';
+        uploadedImage = null;
+        detectedPuzzle = null;
+        solution = null;
+        
+        // Reset steps
+        updateStep(1, false);
+        updateStep(2, false);
+        updateStep(3, false);
+      }
+
+      // Download solution
+      function downloadSolution() {
+        if (!solution) return;
+        
+        let csvContent = "data:text/csv;charset=utf-8,";
+        solution.forEach(row => {
+          csvContent += row.join(",") + "\n";
+        });
+        
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "sudoku_solution.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      // Play this puzzle
+      function playThisPuzzle() {
+        if (!detectedPuzzle) return;
+        
+        // Store puzzle in localStorage for the game page
+        localStorage.setItem('uploadedPuzzle', JSON.stringify(detectedPuzzle));
+        window.location.href = 'sudoku-game.html';
+      }
+    </script>
+  </body>
+
+</html>

@@ -1,0 +1,560 @@
+/* Sudoku Solver Custom Theme */
+:root {
+  --primary-color: #8B4513; /* Dark brown */
+  --secondary-color: #F5F5DC; /* Beige */
+  --accent-color: #D2B48C; /* Light brown */
+  --background-color: #FEFEFE; /* Off-white */
+  --text-color: #2F2F2F; /* Dark gray */
+  --border-color: #8B7355; /* Medium brown border */
+  --success-color: #228B22; /* Forest green for success */
+  --warning-color: #FF8C00; /* Dark orange for warnings */
+  --danger-color: #DC143C; /* Crimson for errors */
+  --light-brown: #D2B48C; /* Light brown */
+  --medium-brown: #8B7355; /* Medium brown */
+  --dark-brown: #8B4513; /* Dark brown */
+  --beige: #F5F5DC; /* Beige */
+  --off-white: #FEFEFE; /* Off-white */
+}
+
+/* Import Inconsolata font */
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap');
+
+/* Apply Inconsolata font globally */
+body, .navbar, .btn, .form-control, h1, h2, h3, h4, h5, h6, p, span, div, a, li, ul, ol {
+  font-family: 'Inconsolata', monospace !important;
+}
+
+/* Update background colors */
+body {
+  background-color: var(--background-color) !important;
+  color: var(--text-color) !important;
+}
+
+/* Update navbar */
+.navbar-dark {
+  background-color: var(--primary-color) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand img {
+  filter: brightness(0) invert(1);
+  max-height: 40px;
+}
+
+/* Fix navbar text visibility */
+.navbar-nav .nav-link {
+  color: white !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  padding: 0.5rem 0.75rem !important;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--accent-color) !important;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+.navbar-nav .nav-link.active {
+  color: var(--accent-color) !important;
+  font-weight: 600;
+}
+
+/* Fix button styling */
+.navbar-nav .btn {
+  font-size: 0.85rem !important;
+  padding: 0.4rem 0.8rem !important;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* Update buttons */
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+}
+
+.btn-success {
+  background-color: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+  color: white !important;
+}
+
+.btn-outline-light {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.btn-outline-light:hover {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+/* Update cards and sections */
+.card {
+  background-color: var(--secondary-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+.bg-light {
+  background-color: var(--secondary-color) !important;
+}
+
+.bg-dark {
+  background-color: var(--primary-color) !important;
+}
+
+/* Update text colors */
+.text-white {
+  color: white !important;
+}
+
+.text-black {
+  color: var(--text-color) !important;
+}
+
+.text-gray {
+  color: #666 !important;
+}
+
+/* Update form controls */
+.form-control {
+  background-color: var(--background-color) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 0.2rem rgba(139, 115, 85, 0.25) !important;
+}
+
+/* Update links */
+a {
+  color: var(--primary-color) !important;
+}
+
+a:hover {
+  color: var(--accent-color) !important;
+}
+
+/* Update borders */
+.border-dark {
+  border-color: var(--border-color) !important;
+}
+
+/* Update swiper theme */
+.swiper-theme .swiper-pagination-bullet-active {
+  background-color: var(--primary-color) !important;
+}
+
+/* Update accordion */
+.accordion-button {
+  background-color: var(--secondary-color) !important;
+  color: var(--text-color) !important;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--accent-color) !important;
+  color: var(--text-color) !important;
+}
+
+/* Update footer */
+footer {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+/* Sudoku Grid Enhancements */
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0;
+  background-color: var(--dark-brown);
+  padding: 4px;
+  border-radius: 8px;
+  margin: 20px auto;
+  border: 3px solid var(--dark-brown);
+  max-width: 450px;
+}
+
+.sudoku-cell {
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--medium-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  background-color: var(--off-white);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  color: var(--text-color);
+}
+
+/* 3x3 grid borders - much more prominent */
+.sudoku-cell:nth-child(3n) {
+  border-right: 3px solid var(--dark-brown);
+}
+
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+  border-bottom: 3px solid var(--dark-brown);
+}
+
+.sudoku-cell:nth-child(n+1):nth-child(-n+9),
+.sudoku-cell:nth-child(n+28):nth-child(-n+36),
+.sudoku-cell:nth-child(n+55):nth-child(-n+63) {
+  border-top: 3px solid var(--dark-brown);
+}
+
+.sudoku-cell:nth-child(n+1):nth-child(-n+27):nth-child(3n+1),
+.sudoku-cell:nth-child(n+28):nth-child(-n+54):nth-child(3n+1),
+.sudoku-cell:nth-child(n+55):nth-child(-n+81):nth-child(3n+1) {
+  border-left: 3px solid var(--dark-brown);
+}
+
+/* Notes styling */
+.sudoku-cell .notes {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1px;
+  font-size: 8px;
+  color: var(--medium-brown);
+  pointer-events: none;
+}
+
+.sudoku-cell .note-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.sudoku-cell:hover {
+  background-color: var(--beige);
+  transform: scale(1.02);
+}
+
+.sudoku-cell.selected {
+  background-color: var(--light-brown) !important;
+  color: var(--dark-brown) !important;
+  box-shadow: inset 0 0 0 2px var(--dark-brown);
+  transform: scale(1.05);
+}
+
+.sudoku-cell.given {
+  background-color: var(--beige);
+  font-weight: bold;
+  cursor: default;
+  color: var(--dark-brown);
+}
+
+.sudoku-cell.error {
+  background-color: #ffebee !important;
+  color: var(--danger-color) !important;
+  animation: shake 0.5s ease-in-out;
+}
+
+.sudoku-cell.highlight {
+  background-color: #fff3cd !important;
+  color: var(--warning-color) !important;
+}
+
+.sudoku-cell.notes-mode {
+  background-color: #f0f8ff !important;
+  color: var(--medium-brown) !important;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* Number pad styling */
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.number-btn {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--border-color);
+  background-color: var(--background-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.2s;
+  color: var(--text-color);
+}
+
+.number-btn:hover {
+  background-color: var(--secondary-color);
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+/* Timer and stats styling */
+.timer {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0;
+  color: var(--primary-color);
+  background-color: var(--secondary-color);
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+}
+
+.game-stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+  text-align: center;
+  gap: 10px;
+}
+
+.stat-item {
+  background-color: var(--secondary-color);
+  padding: 15px;
+  border-radius: 10px;
+  min-width: 120px;
+  border: 2px solid var(--border-color);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/* Difficulty buttons */
+.difficulty-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.difficulty-btn {
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.difficulty-btn.active {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Controls styling */
+.sudoku-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.sudoku-controls .btn {
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.sudoku-controls .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* IKEA Museum-inspired layout improvements */
+.container {
+  max-width: 1200px;
+}
+
+/* Clean, minimal card design */
+.card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+/* Section spacing inspired by IKEA Museum */
+section {
+  padding: 4rem 0;
+}
+
+/* Typography improvements */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Button improvements */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Form improvements */
+.form-control {
+  border-radius: 8px;
+  border: 2px solid var(--border-color);
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(139, 69, 19, 0.25);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sudoku-cell {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+  
+  .sudoku-container {
+    padding: 10px;
+  }
+  
+  .number-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+  
+  .timer {
+    font-size: 24px;
+    padding: 10px;
+  }
+  
+  .stat-item {
+    min-width: 100px;
+    padding: 10px;
+  }
+  
+  .stat-value {
+    font-size: 18px;
+  }
+  
+  .difficulty-buttons {
+    gap: 10px;
+  }
+  
+  .sudoku-controls {
+    gap: 10px;
+  }
+  
+  .sudoku-controls .btn {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  section {
+    padding: 2rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .sudoku-cell {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+  
+  .number-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 12px;
+  }
+  
+  .timer {
+    font-size: 20px;
+  }
+  
+  .stat-item {
+    min-width: 80px;
+    padding: 8px;
+  }
+  
+  .stat-value {
+    font-size: 16px;
+  }
+}
